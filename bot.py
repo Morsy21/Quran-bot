@@ -1,9 +1,8 @@
 """Telegram bot for short Quran recitation videos."""
 import asyncio
-import io
+import getpass
 import logging
 import os
-import tempfile
 from pathlib import Path
 from urllib.request import Request, urlopen
 
@@ -209,7 +208,9 @@ def create_video(surah: int, count: int, reciter: str) -> Path:
 def main():
     token = os.environ.get("BOT_TOKEN")
     if not token:
-        raise RuntimeError("Set BOT_TOKEN in the environment before starting the bot")
+        token = getpass.getpass("Telegram bot token (input hidden): ").strip()
+    if not token:
+        raise RuntimeError("A Telegram bot token is required")
     app = Application.builder().token(token).build()
     app.add_handler(CommandHandler("start", start))
     app.add_handler(CommandHandler("cancel", cancel))
